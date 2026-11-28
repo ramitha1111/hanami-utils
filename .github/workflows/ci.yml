@@ -16,6 +16,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   tests:
     name: Tests (Ruby ${{ matrix.ruby }})
@@ -110,5 +114,3 @@ jobs:
               .addRaw(`Triggered release workflow for <code>${tag}</code>`)
               .addLink("View release workflow", workflowUrl)
               .write();
-  
-
